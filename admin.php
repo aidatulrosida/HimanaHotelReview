@@ -63,6 +63,11 @@ session_set_cookie_params([
 ]);
 session_start();
 
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['login']) && $_GET['login'] === '1') {
+    $_SESSION['admin_authenticated'] = false;
+    session_regenerate_id(true);
+}
+
 function h(string $value): string
 {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
